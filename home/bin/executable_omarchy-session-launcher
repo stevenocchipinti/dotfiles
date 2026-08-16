@@ -3,11 +3,18 @@
 # Session launcher for Omarchy
 # Presents a menu to select what you want to do
 
+omarchy-update-available
+
 # Display menu
 echo ""
 echo "What do you want to do?"
 echo ""
-echo "1) 👾 Game - Discord and Steam"
+echo "👾 Steam launches automatically on startup!"
+echo "1) 🎧 Game - Launch Discord"
+echo ""
+echo ""
+echo "Or kill steam and..."
+echo ""
 echo "2) 👨‍💻 Code - Chromium and Terminal"
 echo "3) 🌐 Web  - Just Chromium"
 echo ""
@@ -23,23 +30,23 @@ case "$choice" in
 1)
   echo "Launching Game mode..."
   # nohup uwsm-app -- omarchy-launch-webapp https://discord.com/channels/@me > /dev/null 2>&1 &
-  nohup uwsm-app -- discord >/dev/null 2>&1 &
-  nohup uwsm-app -- steam >/dev/null 2>&1 &
+  nohup setsid uwsm-app -- discord >/dev/null 2>&1 &
   ;;
 2)
+  echo "Killing Steam..."
+  steam -shutdown
   echo "Launching Code mode..."
-  nohup uwsm-app -- chromium >/dev/null 2>&1 &
-  nohup uwsm-app -- xdg-terminal-exec >/dev/null 2>&1 &
+  nohup setsid uwsm-app -- chromium >/dev/null 2>&1 &
+  nohup setsid uwsm-app -- xdg-terminal-exec >/dev/null 2>&1 &
   ;;
 3)
+  echo "Killing Steam..."
+  steam -shutdown
   echo "Launching Web mode..."
-  nohup uwsm-app -- chromium >/dev/null 2>&1 &
-  ;;
-q)
-  echo "See ya! 👋"
+  nohup setsid uwsm-app -- chromium >/dev/null 2>&1 &
   ;;
 *)
-  echo "Invalid choice"
+  echo "See ya! 👋"
   ;;
 esac
 
