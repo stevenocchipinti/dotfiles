@@ -19,11 +19,18 @@ chezmoi --source ~/.dotfiles apply
 brew install fish git neovim
 
 # Better tools
-brew install zoxide fzf eza bat fd git-delta ripgrep gnu-sed wget
+brew install zoxide fzf eza bat fd git-delta ripgrep gnu-sed wget lazygit gh \
+  displayplacer vifm
 
 # Casks
-brew install raycast ghostty visual-studio-code docker font-caskaydia-cove-nerd-font
+brew install raycast ghostty visual-studio-code docker hiddenbar \
+  font-caskaydia-cove-nerd-font localsend neovide handy
 
 # NodeJS
 curl -fsSL https://fnm.vercel.app/install | bash
 fish --command="fnm install --lts"
+
+# Manual stuff
+echo "Don't forget to install the following manually:"
+echo "- https://github.com/sbmpost/AutoRaise"
+echo "- https://www.superlogical.com/rex/download"
