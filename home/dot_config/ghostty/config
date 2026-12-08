@@ -1,4 +1,4 @@
-theme = TokyoNight Storm
+theme = dark:TokyoNight Storm,light:TokyoNight Day
 
 # This overrides the default above with the current Omarchy theme, if present
 config-file = ?"~/.config/omarchy/current/theme/ghostty.conf"
@@ -9,13 +9,13 @@ focus-follows-mouse = true
 mouse-hide-while-typing = true
 copy-on-select = clipboard
 app-notifications = no-clipboard-copy
-command = /usr/bin/fish --login --interactive
 window-padding-x = 6
 window-padding-y = 6
 mouse-scroll-multiplier = 0.5
 
 # This should be enabled for linux but disabled for mac
 # background-opacity = 0.9
+# command = /usr/bin/fish --login --interactive
 
 macos-option-as-alt = true
 keybind = shift+enter=text:\x1b\r

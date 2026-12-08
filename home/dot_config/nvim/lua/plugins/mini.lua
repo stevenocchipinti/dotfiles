@@ -101,6 +101,29 @@ return {
         end
       end
 
+      local files_grug_far_replace = function()
+        local fs_entry = MiniFiles.get_fs_entry()
+        if fs_entry == nil then
+          return vim.notify("Cursor is not on valid entry")
+        end
+
+        local prefills = { paths = vim.fs.dirname(fs_entry.path) }
+        local grug_far = require("grug-far")
+
+        if not grug_far.has_instance("explorer") then
+          grug_far.open({
+            instanceName = "explorer",
+            prefills = prefills,
+            staticTitle = "Find and Replace from Explorer",
+          })
+          return
+        end
+
+        grug_far.get_instance("explorer"):open()
+        -- Keep the current search fields and only update the target path.
+        grug_far.get_instance("explorer"):update_input_values(prefills, false)
+      end
+
       local map_tab = function(buf_id, lhs)
         local rhs = function()
           local cur_target_window =
@@ -161,6 +184,13 @@ return {
             opts.mappings and opts.mappings.change_cwd or "gc",
             files_set_cwd,
             { buffer = args.data.buf_id, desc = "Set cwd" }
+          )
+
+          vim.keymap.set(
+            "n",
+            "gs",
+            files_grug_far_replace,
+            { buffer = buf_id, desc = "Search in directory" }
           )
 
           map_split(

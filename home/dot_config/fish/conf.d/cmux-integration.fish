@@ -436,7 +436,7 @@ function _cmux_fish_preexec --description "Preexec hook before command runs" --o
     _cmux_report_shell_activity_state running
 
     # Heuristic: commands that may change git branch/dirty state without changing $PWD.
-    set -l command_string (string trim -- "$argv[1]")
+    set -l command_string (string trim -- "$argv[1]" | string collect)
     switch $command_string
         case 'git *' git 'gh *' lazygit 'lazygit *' tig 'tig *' gitui 'gitui *' 'stg *' 'jj *'
             set -g _CMUX_GIT_FORCE 1
